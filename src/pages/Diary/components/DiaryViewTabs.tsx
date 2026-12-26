@@ -17,7 +17,7 @@ interface DiaryViewTabsProps {
 export function DiaryViewTabs({ value, onChange, size = 'default' }: DiaryViewTabsProps) {
   return (
     <Tabs value={value} onValueChange={onChange}>
-      <TabsList className={size === 'large' ? 'h-10' : undefined}>
+      <TabsList variant="pill" className={size === 'large' ? 'h-10' : undefined}>
         <TabsTrigger value="table" aria-label="Таблица">
           <TableOutlined />
         </TabsTrigger>

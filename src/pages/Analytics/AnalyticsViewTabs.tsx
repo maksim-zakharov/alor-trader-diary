@@ -33,7 +33,7 @@ export const AnalyticsViewTabs: FC<AnalyticsViewTabsProps> = ({
     className="analytics-view-tabs"
   >
     <div className="widget analytics-tabbed-widget">
-      <TabsList className="analytics-main-tabs">
+      <TabsList variant="pill" className="analytics-main-tabs">
         <TabsTrigger value="profit" aria-label="График доходности" title="График доходности">
           <LineChartOutlined />
         </TabsTrigger>
