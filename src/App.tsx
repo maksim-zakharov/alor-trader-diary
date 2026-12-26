@@ -194,7 +194,12 @@ function App() {
     const [theme, setTheme] = useState(localStorage.getItem('theme') || 'dark');
 
     useEffect(() => {
-        if ((theme === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches) || theme === 'dark') {
+        const isDark =
+            (theme === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches) ||
+            theme === 'dark';
+        document.documentElement.classList.toggle('dark', isDark);
+        document.documentElement.classList.toggle('light', !isDark);
+        if (isDark) {
             document.body.className = 'dark-theme';
         } else {
             document.body.removeAttribute('class');

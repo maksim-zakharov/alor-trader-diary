@@ -45,7 +45,8 @@ import MonthRender from "./components/MonthRender";
 import useScroll from "../../common/useScroll";
 import DiaryPositionsTable from "./components/DiaryPositionsTable";
 import { DiaryViewTabs } from './components/DiaryViewTabs';
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import { Tabs, TabsContent } from '@/components/ui/tabs';
+import { UnderlineTabsList, UnderlineTabsTrigger } from '@max89701/react-bybit-uikit';
 import { Field, FieldGroup, FieldLabel } from '@/components/ui/field';
 import { Input } from '@/components/ui/input';
 import {
@@ -111,7 +112,12 @@ const Diary: FC<IProps> = ({
     const theme = localStorage.getItem('theme') || 'dark';
 
     useEffect(() => {
-        if ((theme === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches) || theme === 'dark') {
+        const isDark =
+            (theme === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches) ||
+            theme === 'dark';
+        document.documentElement.classList.toggle('dark', isDark);
+        document.documentElement.classList.toggle('light', !isDark);
+        if (isDark) {
             document.body.className = 'dark-theme';
         } else {
             document.body.removeAttribute('class');
@@ -492,16 +498,16 @@ const Diary: FC<IProps> = ({
                     })} icon={<ShareAltOutlined/>}/>}
             >
                 <Tabs value={symbolTab} onValueChange={onHandleSelectSymbolTab} className="SymbolDrawerTabs">
-                    <TabsList variant="line" className="SymbolDrawerTabs__list w-full justify-start rounded-none bg-input px-4">
-                        <TabsTrigger value="description">Обзор</TabsTrigger>
-                        <TabsTrigger value="level2">Стакан</TabsTrigger>
+                    <UnderlineTabsList className="SymbolDrawerTabs__list w-full justify-start px-4">
+                        <UnderlineTabsTrigger value="description">Обзор</UnderlineTabsTrigger>
+                        <UnderlineTabsTrigger value="level2">Стакан</UnderlineTabsTrigger>
                         {dividends.filter(d => d.recommendDividendPerShare).length > 0 && !dividendsError && (
-                            <TabsTrigger value="dividends">Дивиденды</TabsTrigger>
+                            <UnderlineTabsTrigger value="dividends">Дивиденды</UnderlineTabsTrigger>
                         )}
-                        {news.length > 0 && <TabsTrigger value="news">Новости</TabsTrigger>}
-                        {symbolPositions.length > 0 && <TabsTrigger value="positions">Сделки</TabsTrigger>}
-                        {tradeEvents.length > 0 && <TabsTrigger value="tradeEvents">События</TabsTrigger>}
-                    </TabsList>
+                        {news.length > 0 && <UnderlineTabsTrigger value="news">Новости</UnderlineTabsTrigger>}
+                        {symbolPositions.length > 0 && <UnderlineTabsTrigger value="positions">Сделки</UnderlineTabsTrigger>}
+                        {tradeEvents.length > 0 && <UnderlineTabsTrigger value="tradeEvents">События</UnderlineTabsTrigger>}
+                    </UnderlineTabsList>
                     <TabsContent value="description">
                         <div className="description-container">
                             <Chart

@@ -220,7 +220,7 @@ export const ClusterChartCanvas: React.FC<ClusterChartCanvasProps> = ({
   onColWidthChange,
   onPriceRowHChange,
   onTapeWChange,
-  tapeEnabled = true,
+  tapeEnabled = false,
   onTapeEnabledChange,
   icesEnabled = false,
   onIcesEnabledChange,

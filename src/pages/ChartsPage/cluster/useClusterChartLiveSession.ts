@@ -62,10 +62,10 @@ function readClusterChartTapeW(): number {
 function readClusterChartTapeEnabled(): boolean {
   try {
     const raw = localStorage.getItem(CLUSTER_CHART_TAPE_ENABLED_KEY);
-    if (raw == null) return true;
+    if (raw == null) return false;
     return raw !== '0' && raw !== 'false';
   } catch {
-    return true;
+    return false;
   }
 }
 
