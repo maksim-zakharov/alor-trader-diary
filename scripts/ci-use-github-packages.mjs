@@ -3,7 +3,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 /** Локальный UI-кит, который веб-сборка берёт из GitHub Packages. */
-const PACKAGES = [{ name: 'react-bybit-uikit', version: '^0.1.0' }];
+const PACKAGES = [{ name: 'react-bybit-uikit', version: '^0.1.1' }];
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const pkgPath = path.join(root, 'package.json');
